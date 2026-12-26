@@ -1,7 +1,7 @@
+import "dotenv/config"; // first, because the mail routes read their settings while they load
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import dotenv from "dotenv";
 import { EventEmitter } from 'events';
 
 import authRoutes from "./src/routes/auth.js";
@@ -16,7 +16,6 @@ import bookcopies from "./src/routes/bookcopies.js";
 import Notification from "./src/routes/notification.js";
 
 /* App Config */
-dotenv.config();
 const app = express();
 const port = process.env.PORT || 4000;
 

@@ -46,7 +46,9 @@ This project contains scripts for setting up a development environment with Node
     cd Project-Directory
     ```
 
-2. Run the Project Script
+2. Copy `backend/.env.example` to `backend/.env` and fill it in. `MAIL_PASSWORD` is a Google app password for the Gmail account that sends the mails (set your own address in `backend/src/routes/auth.js`, `notification.js` and `recovery.js`).
+
+3. Run the Project Script
 
     - **Windows:**
         Open Command Prompt as Administrator.
