@@ -1,94 +1,67 @@
 # Library Management System
 
-Welcome to the **Library Management System** repository, a state-of-the-art web-based platform designed to redefine book transactions and elevate library management for students and staff members alike. Leveraging the robust MERN (MongoDB, Express.js, React.js, Node.js) technology stack, our system introduces innovative features and task automations to streamline library processes efficiently.
+A web system for a college library, made for IIIT Manipur. Every book copy has a QR code, and members can borrow a book by scanning it. I built it with MongoDB, Express, React and Node.js.
 
-## Key Features:
+[![Library Management System, a tour of the features](./Thumbnail/Features.gif)](https://www.youtube.com/watch?v=-lDDzrqdD-8)
 
-1. **Automatic QR Code Generation:**
-   - Simplify book transactions with automatically generated QR codes for each copy.
+## What you can do
 
-2. **Fine Collection via UPI Deep Link QR Codes:**
-   - Streamline fine collection with UPI deep link QR codes for convenient and secure payments.
+As a librarian:
 
-3. **E-ID Generation:**
-   - Automate the generation of E-IDs for seamless user identification and tracking.
+- Add a book by its ISBN and have the details filled in, or add books from a CSV file.
+- Print a QR code for each copy.
+- Add members one at a time, which emails an ID card with a QR code, or in bulk from a CSV or Excel file.
+- Issue and return books by scanning codes.
+- Show a UPI payment QR code for a late fine of 10 rupees a day, then confirm the payment by hand.
 
-4. **ISBN-based Data Extraction:**
-   - Eliminate manual data entry by extracting book information using ISBN, ensuring accuracy and saving time.
+As a member:
 
-5. **Due Date Notification System:**
-   - Keep students informed with a due date notification system to reduce overdue returns.
+- Browse books, check them out yourself by scanning the copy, and read or write reviews.
 
-6. **Self-Checkout Option:**
-   - Empower students with a self-checkout option, improving the borrowing process and reducing wait times.
+The server also emails a reminder when a due date is close, and a one time code to reset a password.
 
-7. **Reviews from Previous Students:**
-   - Gain valuable insights through reviews from previous students, aiding new students in book selections.
+## How it works
 
-8. **Book Preview and Evaluation:**
-   - Allow users to preview and evaluate books before borrowing, enhancing decision-making.
+- `frontend/` is a React app. It reads the camera to scan QR codes and calls the API.
+- `backend/` is an Express API with MongoDB through Mongoose.
+- Book details come from the Google Books API, with web pages as a fallback for missing fields.
+- Gmail sends the emails through Nodemailer.
 
-# Project Setup
+## Run it
 
-This project contains scripts for setting up a development environment with Node.js, MongoDB, OpenSSL and necessary dependencies for Frontend and Backend.
+You need Node.js, MongoDB and OpenSSL. First, for either way:
 
-## Prerequisites
+1. Copy `backend/.env.example` to `backend/.env` and fill in `PORT`, `MONGO_URL` and `MAIL_PASSWORD` (a Google app password).
+2. Set your own sender email in `auth.js`, `notification.js` and `recovery.js` under `backend/src/routes/`, and your UPI ID in `Return.js`.
 
-- [Node.js](https://nodejs.org/) installed
-- [MongoDB](https://www.mongodb.com/try/download/community) installed
-- [OpenSSL](https://www.openssl.org/) installed
+On Windows, run `run.bat` as Administrator. It installs the packages, creates a self-signed certificate, builds the app and starts it over HTTPS.
 
-## Getting Started
+To start it by hand over HTTP instead, put `REACT_APP_API_URL` in `frontend/.env`. It is the address of the backend and must end with a slash.
 
-1. Navigate to the project directory:
+```bash
+cd backend
+npm install
+node "admin(First_User).js"
+npm run start-http
+```
 
-    ```bash
-    cd Project-Directory
-    ```
+```bash
+cd frontend
+npx yarn
+npm start
+```
 
-2. Copy `backend/.env.example` to `backend/.env` and fill it in. `MAIL_PASSWORD` is a Google app password for the Gmail account that sends the mails (set your own address in `backend/src/routes/auth.js`, `notification.js` and `recovery.js`).
+The second backend command creates the first admin account. Its login is set in that file, so change the password before real use. The command writes to the default local database, so edit the file if you change `MONGO_URL`. `run.sh` is meant for Linux, but it uses folder names with capital letters and will not find the folders as they are.
 
-3. Run the Project Script
+## Videos
 
-    - **Windows:**
-        Open Command Prompt as Administrator.
+- [Features](https://www.youtube.com/watch?v=-lDDzrqdD-8), [deployment](https://www.youtube.com/watch?v=ElKrKhBErGQ) and [final demo](https://www.youtube.com/watch?v=YOPJ7nz6FaA) on YouTube
+- The same three are in [`Videos/`](Videos)
 
-        ```bash
-        run.bat
-        ```
+## What I would do next
 
-        Fill required information for the self-signed certificate. Follow on-screen instructions.
+The API does not yet check who is calling it, and it trusts an admin flag sent by the browser. Proper login tokens and server side permission checks come first.
 
-        The script will open the browser automatically with the link to the web app.
+## License
 
-    - **Linux:**
-        Open a terminal.
-
-        ```bash
-        chmod +x run.sh
-        ./run.sh
-        ```
-
-        Fill required information for the self-signed certificate. Follow on-screen instructions.
-
-        The script will open the browser automatically with the link to the web app.
-
-## Project Videos
-
-Explore the Library Management System through these informative videos hosted on YouTube:
-
-### Video 1: Key Feature Showcase
-[![Introduction to Library Management System Key Features](./Thumbnail/Features.gif)](https://www.youtube.com/watch?v=-lDDzrqdD-8)
-
-### Video 2: Deployment Guide
-[![Library Management System Installation Guide](./Thumbnail/Deployment.gif)](https://www.youtube.com/watch?v=ElKrKhBErGQ)
-
-### Video 3: Final Demo
-[![Library Management System Demo](./Thumbnail/Demo.gif)](https://www.youtube.com/watch?v=YOPJ7nz6FaA)
-
-## Note
-
-- Linux users: Ensure necessary permissions to execute the script.
-- If issues arise, check error messages and ensure all prerequisites are installed.
-- To stop the server, close the terminal windows or press Ctrl+C.
-- To restart the server, rerun the script.
+MIT, see [LICENSE](LICENSE).
