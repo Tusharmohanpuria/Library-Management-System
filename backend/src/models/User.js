@@ -71,6 +71,13 @@ const UserSchema = new mongoose.Schema(
     },
     {
         timestamps: true,
+        // The password hash never leaves the server, whichever route sends a user.
+        toJSON: {
+            transform: (doc, ret) => {
+                delete ret.password;
+                return ret;
+            },
+        },
     }
 );
 
